@@ -295,7 +295,8 @@ mod = ({context, t}) ->
     self = @
     @legend = new chart.utils.legend do
       layout: @layout, root: @root, name: \legend, direction: \horizontal
-      shape: (d) -> @setAttribute \fill, self.legend-color(d.key)
+      # palette 模式的 key 同名時加了序號, 顏色要用名稱 ( text ) 才跟線一致
+      shape: (d) -> @setAttribute \fill, self.legend-color(if self.color-mode == \palette => d.text else d.key)
     @legend.on \select, ~>
       @bind!; @resize!; @render!
 
@@ -352,6 +353,9 @@ mod = ({context, t}) ->
     @all.map -> it.item = it
 
   bind: ->
+    # reset → set ( 整個色盤, tag 指定的類別才會先佔好它的顏色 ) → 依資料順序分配 ( 下面 lk 算好後 ).
+    # 每次 bind 都重來: 圖例點選也會 bind, 分配的結果一樣
+    @tint.reset!
     if @cfg.palette => @tint.set @cfg.palette
     ccfg = @cfg.coloring or {}
     mode = ccfg.mode or \trend
@@ -365,6 +369,9 @@ mod = ({context, t}) ->
       | \trend => d.trend
       | \category => d.cat
       | otherwise => d.key
+    # 線用的 key: category 用類別, palette 用名稱 ( 同名的線同色, tag 也才對得上 )
+    if mode == \category => Array.from(new Set(@all.map (.cat))).filter(-> it).map ~> @tint.get it
+    else if mode != \trend => @all.map ~> @tint.get it.name
 
     # legend 項目
     entries = switch mode
