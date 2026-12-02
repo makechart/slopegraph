@@ -88,7 +88,7 @@ module.exports =
   pkg:
     name: 'slopegraph', version: '0.0.1'
     # lite: 不帶 d3 的 base. 補間走 chart.anim, 可以逐格錄影
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
     i18n:
       "zh-TW": i18n-all!
