@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.5
+
+ - fix bug: colors were never reset, and in palette mode the legend used per-line keys ( numbered for repeated names ) while lines used names, so they could disagree. colors are now reset and assigned in data order, and the legend uses names like the lines. palette tags still decide the colors of the tagged items. snapshots updated
+
+
 ## v0.0.4
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
