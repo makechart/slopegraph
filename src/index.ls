@@ -86,7 +86,7 @@ localize = (o) ->
 
 module.exports =
   pkg:
-    name: 'slopegraph', version: '0.0.1'
+    name: 'slopegraph', version: '0.0.6'
     # lite: 不帶 d3 的 base. 補間走 chart.anim, 可以逐格錄影
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
@@ -155,6 +155,38 @@ mod = ({context, t}) ->
       name: {key: \item}
       value: [{key: \2015, unit: \%}, {key: \2025, unit: \%}]
       category: {key: \group}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 平滑的 S 形曲線, 不畫資料點
+    * id: \curve, name: {en: "Smooth curves", "zh-TW": "平滑曲線"}
+      config:
+        line: {mode: \curve, stroke-width: 2.5}
+        dot: {show: false}
+    # 只強調變化最大的三項, 其他變淡; 標籤跟線同色
+    * id: \highlight, name: {en: "Biggest changes", "zh-TW": "強調最大變化"}
+      config:
+        emphasis: {mode: \largest, count: 3, dim: 0.2}
+        label: {color: \line}
+    # 依名次排位置, 標籤寫名次
+    * id: \rank, name: {en: "Rankings", "zh-TW": "名次"}
+      config:
+        scale: {mode: \rank}
+        label: {rank: true}
+        line: {stroke-width: 3}
+        dot: {size: 5}
+    # 每項一個配色. 標籤維持文字顏色: 配色裡的淺色 ( 黃 ) 當字太淡
+    * id: \colorful, name: {en: "Colorful", "zh-TW": "多色"}
+      config:
+        coloring: {mode: \palette}
+        line: {stroke-width: 2.5}
+    # 極簡: 沒有資料點與欄位直線, 細線, 左側只寫名稱
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        dot: {show: false}
+        baseline: {show: false}
+        line: {stroke-width: 1.5}
+        label: {left: {show-value: false}, middle: false}
   config: do ->
     c = chart.utils.config.from {preset: \default, legend: \legend, tip: \tip}
     c.legend.position.default = \bottom

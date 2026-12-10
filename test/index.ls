@@ -146,3 +146,14 @@ cases ++= [
 ]
 
 mctest.suite {data, cases, size: [560 380]}
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  # 顏色模式與強調在 parse 時決定, 跟網站換樣式一樣整個重來
+  c.parse!; c.bind!; c.resize!; c.render!
+mctest.suite {
+  data, size: [560 380]
+  cases: <[default curve highlight rank colorful minimal]>.map (id) ->
+    name: "style-#id", data: \two, steps: [style(id)]
+}
