@@ -1,5 +1,12 @@
 # Change Logs
 
+## v0.0.6
+
+ - add style presets ( `mod.styles` ): default, curve ( 平滑曲線 ), highlight ( 強調最大變化 ), rank ( 名次 ), colorful ( 多色 ), minimal ( 極簡 )
+ - update the empty-data snapshot: the chart core now writes "No data to show" when there is no data
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.5
 
  - fix bug: colors were never reset, and in palette mode the legend used per-line keys ( numbered for repeated names ) while lines used names, so they could disagree. colors are now reset and assigned in data order, and the legend uses names like the lines. palette tags still decide the colors of the tagged items. snapshots updated
